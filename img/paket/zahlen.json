@@ -1,0 +1,210 @@
+{
+ "einstieg": "rolle=architekt&stil=warm&stufe=standard&vorschlag=3&ansicht=uebersicht&plan=beispiel",
+ "zweites": "rolle=architekt&stil=skandi&stufe=standard&vorschlag=1&ansicht=uebersicht&plan=beispiel",
+ "titel": "2-Zimmer-Wohnung mit Terrasse",
+ "eckdaten": "2 Zimmer, rund 51,5 m², Terrasse",
+ "bilder": [
+  {
+   "id": "wohnen",
+   "datei": "fotos/wohnzimmer.jpg",
+   "titel": "Wohnzimmer",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 758
+  },
+  {
+   "id": "wohnen-gegen",
+   "datei": "fotos/wohnen-essen.jpg",
+   "titel": "Wohnen, Essen",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 535
+  },
+  {
+   "id": "essen",
+   "datei": "fotos/kochen-essen.jpg",
+   "titel": "Kochen, Essen",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 681
+  },
+  {
+   "id": "kochen",
+   "datei": "fotos/kueche.jpg",
+   "titel": "Küche",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 613
+  },
+  {
+   "id": "schlafen",
+   "datei": "fotos/schlafzimmer.jpg",
+   "titel": "Schlafzimmer",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 843
+  },
+  {
+   "id": "schlafen-gegen",
+   "datei": "fotos/kommode.jpg",
+   "titel": "Kommode",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 668
+  },
+  {
+   "id": "bad",
+   "datei": "fotos/bad.jpg",
+   "titel": "Bad",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 286
+  },
+  {
+   "id": "terrasse",
+   "datei": "fotos/terrasse.jpg",
+   "titel": "Terrasse",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 1213
+  },
+  {
+   "id": "tisch-nah",
+   "datei": "fotos/am-esstisch.jpg",
+   "titel": "Am Esstisch",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 1100
+  },
+  {
+   "id": "sofa-nah",
+   "datei": "fotos/auf-dem-sofa.jpg",
+   "titel": "Auf dem Sofa",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 736
+  },
+  {
+   "id": "oben",
+   "datei": "fotos/uebersicht.jpg",
+   "titel": "Übersicht",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 590
+  },
+  {
+   "id": "leer",
+   "datei": "fotos/wohnraum-leer.jpg",
+   "titel": "Wohnraum leer",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 390
+  }
+ ],
+ "grundrisse": [
+  {
+   "id": "grundriss-moebliert",
+   "datei": "grundriss/grundriss-moebliert.png",
+   "titel": "Grundriss möbliert",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 291
+  },
+  {
+   "id": "grundriss-leer",
+   "datei": "grundriss/grundriss-leer.png",
+   "titel": "Grundriss leer",
+   "breite": 2400,
+   "hoehe": 1800,
+   "kb": 245
+  },
+  {
+   "id": "grundriss-pdf",
+   "datei": "grundriss/grundriss-a4.pdf",
+   "titel": "Grundriss A4",
+   "breite": 3508,
+   "hoehe": 2480,
+   "kb": 702
+  }
+ ],
+ "collagen": [
+  {
+   "id": "aushang",
+   "datei": "collagen/aushang-a4.jpg",
+   "titel": "Aushang A4",
+   "breite": 3508,
+   "hoehe": 2480,
+   "kb": 1330
+  },
+  {
+   "id": "aushang-pdf",
+   "datei": "collagen/aushang-a4.pdf",
+   "titel": "Aushang A4 als PDF",
+   "breite": 3508,
+   "hoehe": 2480,
+   "kb": 1331
+  },
+  {
+   "id": "titel",
+   "datei": "collagen/expose-titel-a4.jpg",
+   "titel": "Exposé-Titel A4",
+   "breite": 2480,
+   "hoehe": 3508,
+   "kb": 1212
+  },
+  {
+   "id": "titel-pdf",
+   "datei": "collagen/expose-titel-a4.pdf",
+   "titel": "Exposé-Titel A4 als PDF",
+   "breite": 2480,
+   "hoehe": 3508,
+   "kb": 1213
+  },
+  {
+   "id": "beitrag",
+   "datei": "collagen/beitrag.jpg",
+   "titel": "Beitrag",
+   "breite": 1080,
+   "hoehe": 1350,
+   "kb": 232
+  },
+  {
+   "id": "story",
+   "datei": "collagen/story.jpg",
+   "titel": "Story",
+   "breite": 1080,
+   "hoehe": 1920,
+   "kb": 355
+  }
+ ],
+ "filme": [
+  {
+   "id": "video-breit",
+   "datei": "video/video-quer.mp4",
+   "titel": "Video quer",
+   "breite": 1920,
+   "hoehe": 1080,
+   "sekunden": 34.87,
+   "kb": 28575
+  },
+  {
+   "id": "video-hoch",
+   "datei": "video/video-hoch.mp4",
+   "titel": "Video hochkant",
+   "breite": 1080,
+   "hoehe": 1920,
+   "sekunden": 39.4,
+   "kb": 32889
+  }
+ ],
+ "film": {
+  "sekunden": 35,
+  "kb": 5183
+ },
+ "gemessen": {
+  "rechner": "Apple M3",
+  "speicherGB": 8,
+  "bilderUndBlaetter": 29,
+  "gesamt": 245
+ }
+}

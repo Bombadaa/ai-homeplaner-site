@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AI Homeplaner: Grundriss einzeichnen und Wohnung in 3D ansehen</title>
+    <meta name="description" content="Zeichne deinen Grundriss nach und geh durch deine eingerichtete Wohnung: mehrere Aufteilungen, sieben Stile, drei Budgets. Prototyp, ohne Anmeldung." />
+    <!-- Für Suchmaschinen gibt es die Website, der Prototyp selbst hat kaum lesbaren Inhalt -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <!-- App.tsx gleicht die Farbe an, wenn die Oberfläche von der Einstellung des Geräts abweicht -->
+    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+    <!-- Vorschau beim Teilen. Bilder brauchen dort eine volle Adresse: bei eigener Domain mit denen in site/ ersetzen. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="AI Homeplaner" />
+    <meta property="og:title" content="AI Homeplaner: Grundriss einzeichnen und Wohnung in 3D ansehen" />
+    <meta property="og:description" content="Zeichne deinen Grundriss nach und geh durch deine eingerichtete Wohnung. Ohne Anmeldung im Browser." />
+    <meta property="og:image" content="https://bombadaa.github.io/ai-homeplaner-site/app/vorschau.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eingerichteter Wohnraum als 3D-Modell, mit Esstisch, Sofa und Blick in den Garten" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>html{color:#1d1c1a;background:#f6f4ef}html.dark{color:#ece9e2;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#141413}#warten{place-items:center;animation:.4s .5s backwards warten;display:grid;position:fixed;inset:0}#warten img{width:44px;height:44px}@keyframes warten{0%{opacity:0}}</style>
+    <script>
+      // Hell oder Dunkel steht vor dem ersten Bild fest, sonst blitzt die Seite weiß auf
+      ;(function () {
+        var dark = matchMedia("(prefers-color-scheme: dark)").matches
+        try {
+          var own = localStorage.getItem("homeplaner:thema")
+          if (own === "dark" || own === "light") dark = own === "dark"
+        } catch (e) {}
+        document.documentElement.classList.add(dark ? "dark" : "light")
+        // Kommt gleich die Startseite, lädt ihr Bild schon jetzt. Dieselben Angaben wie in src/components/photo.tsx.
+        var role = null
+        try {
+          role = JSON.parse(localStorage.getItem("homeplaner:v1")).state.role
+        } catch (e) {}
+        if (role || /[#&](rolle|nachzeichnen|aufnehmen)=/.test(location.hash)) return
+        var time = dark ? "abend" : "tag"
+        ;[
+          ["(max-width: 639px)", time + "-hoch", [640, 1080], "100vw"],
+          ["(min-width: 640px)", time, [960, 1920], "max(100vw, 160vh)"],
+        ].forEach(function (v) {
+          var link = document.createElement("link")
+          link.rel = "preload"
+          link.as = "image"
+          link.media = v[0]
+          link.setAttribute("fetchpriority", "high")
+          link.setAttribute("imagesizes", v[3])
+          link.setAttribute("imagesrcset", v[2].map(function (w) { return "start/" + v[1] + "-" + w + ".webp " + w + "w" }).join(", "))
+          document.head.appendChild(link)
+        })
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-CC_urqoz.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cph9gx73.css">
+  </head>
+  <body>
+    <div id="root">
+      <div id="warten"><img src="./favicon.svg" alt="AI Homeplaner wird geladen" /></div>
+    </div>
+    <noscript>Der AI Homeplaner braucht JavaScript. Schalte es im Browser ein und lade die Seite neu.</noscript>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bombadaa.github.io/ai-homeplaner-site/sitemap.xml

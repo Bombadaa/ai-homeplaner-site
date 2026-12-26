@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Impressum und Datenschutz brauchen echte Angaben, bevor diese Seite auf main landet, nicht erst vor der Freigabe für Suchmaschinen.
+  Vor dem Livegang, siehe research/04-markt-und-preise/Bericht.md, Abschnitt 8:
+  1. Die Zeile mit "noindex" auf allen Seiten entfernen, sobald impressum.html und datenschutz.html echte Angaben haben.
+  2. Bei eigener Domain die Adresse in canonical, og:url, og:image, den strukturierten Daten, sitemap.xml und robots.txt ersetzen.
+  3. Kontaktadresse in site.js eintragen (KONTAKT), das schaltet die Knöpfe "Pilotprojekt anfragen" frei.
+  Preise und Richtwerte auf dieser Seite prüft app/src/data/site.test.ts gegen die App.
+-->
+<meta name="robots" content="noindex, nofollow">
+<title>AI Homeplaner: Grundriss einrichten und in 3D begehen</title>
+<meta name="description" content="Zeichne deinen Grundriss im Browser nach und sieh ihn eingerichtet in 3D: bis zu acht Aufteilungen, sieben Stile, drei Budgets mit Kosten. Ohne Anmeldung.">
+<link rel="canonical" href="https://bombadaa.github.io/ai-homeplaner-site/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="AI Homeplaner">
+<meta property="og:title" content="AI Homeplaner: Grundriss einrichten und in 3D begehen">
+<meta property="og:description" content="Zeichne deinen Grundriss im Browser nach und sieh ihn eingerichtet in 3D: bis zu acht Aufteilungen, sieben Stile, drei Budgets mit Kosten. Ohne Anmeldung.">
+<meta property="og:url" content="https://bombadaa.github.io/ai-homeplaner-site/">
+<meta property="og:image" content="https://bombadaa.github.io/ai-homeplaner-site/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eingerichtete Zweizimmerwohnung als aufgeschnittenes 3D-Modell von schräg oben">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-eingerichtet-960.webp" imagesrcset="img/hero-eingerichtet-960.webp 960w, img/hero-eingerichtet-1440.webp 1440w, img/hero-eingerichtet-1920.webp 1920w" imagesizes="(max-width: 640px) 120vw, 97vw" fetchpriority="high">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://bombadaa.github.io/ai-homeplaner-site/#website",
+   "url": "https://bombadaa.github.io/ai-homeplaner-site/",
+   "name": "AI Homeplaner",
+   "inLanguage": "de"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "AI Homeplaner",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "de",
+   "url": "https://bombadaa.github.io/ai-homeplaner-site/",
+   "image": "https://bombadaa.github.io/ai-homeplaner-site/img/og.jpg",
+   "description": "Aus einem nachgezeichneten Grundriss wird eine eingerichtete, begehbare Wohnung in 3D: bis zu acht Aufteilungen, sieben Stile und drei Budgets mit Richtwerten für die Kosten.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "description": "Prototyp, ohne Anmeldung"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Rundgang durch die Beispielwohnung im AI Homeplaner",
+   "description": "Eine leere Zweizimmerwohnung richtet sich ein. Dann geht es durch Wohnraum, Essplatz und Arbeitsplatz, derselbe Blick wechselt den Stil, zum Schluss wird es Abend.",
+   "thumbnailUrl": "https://bombadaa.github.io/ai-homeplaner-site/img/rundgang-poster-1280.webp",
+   "contentUrl": "https://bombadaa.github.io/ai-homeplaner-site/video/rundgang.mp4",
+   "uploadDate": "2026-12-22T08:00:00+01:00",
+   "duration": "PT23S",
+   "inLanguage": "de"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Richtet hier eine KI ein?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein, heute setzt ein Regelwerk die Möbel. Es arbeitet mit Planungsmaßen für Wege, Abstände und Teppiche und liefert beim selben Grundriss immer dasselbe Ergebnis. Nur beim Einlesen des Grundrisses kannst du deine eigene KI nutzen, zum Beispiel Claude oder ChatGPT. Das ist noch in Erprobung."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kann ich die Möbel verschieben?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sofa und Schreibtisch stellst du an eine andere Wand. Die App prüft die übrigen Wände und zeigt nur Plätze, an denen Wege und Abstände stimmen. Frei von Hand verschieben lassen sich einzelne Möbel noch nicht. Verschiebst du eine Wand, bleibt im Wohnraum stehen, was noch passt, und nur der Rest ordnet sich neu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was kann ich mitnehmen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ein Bild der Ansicht, die du gerade siehst, am Rechner 2.560 Pixel breit, am Handy kleiner. Für ein Inserat stellt dir die App ein Exposé-Paket zusammen: Bilder der Räume, Grundriss, Collagen und Video in einer Datei. Die Möbelliste als CSV-Datei für Excel und andere Tabellenprogramme, mit Raum, Anzahl, Maßen und Richtpreisen. Den Vergleich mehrerer Aufteilungen druckst du am Rechner oder sicherst ihn im Druckdialog als PDF. Dazu gibt es einen Link, der die Wohnung im Browser öffnet. Eine fertige PDF-Mappe ist geplant."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie genau sind die Kosten, und kann ich die Möbel kaufen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Es sind Richtwerte zur Einordnung, keine Angebote. Jede Position ist einzeln aufgeführt, von der Küche bis zum Teppich. Die Möbel sind neutrale Modelle in üblichen Maßen, keine Markenprodukte."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Können meine Kunden mitreden, ohne etwas zu installieren?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Ein Link öffnet das Modell im Browser. Deine Kunden gehen hindurch, markieren eine Wand, einen Raum oder ein Möbelstück und schreiben einen Kommentar. Der Kommentar bleibt in ihrem Browser, bis sie ihn zurückschicken: Ein Knopf kopiert Kommentare und Auswahl als Link, den sie dir schicken. Eine gemeinsame Ablage ist geplant."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was passiert mit meinem Plan und meinen Daten?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Plan, Bild und Kommentare bleiben in deinem Browser. Es gibt kein Konto und keinen Upload auf einen Server. Eine Ausnahme: Lässt du deine eigene KI den Grundriss erkennen, gibst du das Bild selbst an deren Anbieter. Sichere den Grundriss als Datei, bevor du Browserdaten löschst. Ein Link zum Teilen enthält den Plan, die Einrichtung und deine Kommentare, außer du schaltest sie vorher aus: Wer den Link hat, hat auch das. Diese Website setzt keine Cookies und lädt keine Inhalte von Dritten."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="neu">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<!-- KOPF: auf jeder Seite gleich. Aktuelle Seite in beiden Listen mit aria-current="page". -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="AI Homeplaner, Startseite">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2f5d50"/><path d="M8 9h16v14H14v-5H8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 9v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="20.4" cy="19" r="1.7" fill="#e8a987"/></svg>
+      AI Homeplaner
+    </a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <a href="studios.html">Studios</a>
+      <a href="bautraeger.html">Bauträger</a>
+      <a href="makler.html">Makler</a>
+      <a href="privat.html">Privat</a>
+      <a href="ratgeber/">Ratgeber</a>
+      <a href="./#preise">Preise</a>
+    </nav>
+    <a class="btn primary small" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=uebersicht&amp;plan=beispiel">Demo öffnen</a>
+    <details class="menue">
+      <summary class="menue-knopf" aria-label="Menü"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></summary>
+      <nav aria-label="Hauptmenü, schmal">
+        <a href="studios.html">Studios</a>
+        <a href="bautraeger.html">Bauträger</a>
+        <a href="makler.html">Makler</a>
+        <a href="privat.html">Privat</a>
+        <a href="ratgeber/">Ratgeber</a>
+        <a href="./#preise">Preise</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="auftakt">
+  <div class="wrap kopf">
+    <h1>Dein Grundriss, eingerichtet und begehbar</h1>
+    <div>
+      <p class="lead">Zeichne deinen Plan nach und geh in 3D durch die eingerichtete Wohnung. Du vergleichst bis zu acht Aufteilungen, jede mit Kosten und Kompromiss.</p>
+      <div class="cta">
+        <a class="btn primary" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=uebersicht&amp;plan=beispiel">Beispielwohnung öffnen</a>
+        <a class="btn" href="app/#nachzeichnen=privat">Eigenen Grundriss nachzeichnen</a>
+      </div>
+      <p class="hint nur-breit">Läuft im Browser. Ohne Konto, ohne Installation.</p>
+    </div>
+  </div>
+</section>
+<figure class="buehne">
+  <div class="ba" id="vergleichsbild">
+    <img src="img/hero-eingerichtet-960.webp" srcset="img/hero-eingerichtet-960.webp 960w, img/hero-eingerichtet-1440.webp 1440w, img/hero-eingerichtet-1920.webp 1920w" sizes="(max-width: 640px) 120vw, 97vw" width="1920" height="1200" alt="Eingerichtete Zweizimmerwohnung als aufgeschnittenes 3D-Modell von schräg oben" fetchpriority="high" decoding="async">
+    <img class="before" src="img/hero-rohbau-960.webp" srcset="img/hero-rohbau-960.webp 960w, img/hero-rohbau-1440.webp 1440w, img/hero-rohbau-1920.webp 1920w" sizes="(max-width: 640px) 120vw, 97vw" width="1920" height="1200" alt="Dieselbe Wohnung leer: nur Wände, Estrich und Fensteröffnungen" fetchpriority="low" decoding="async">
+    <input type="range" min="0" max="100" value="52" step="1" aria-label="Vergleich verschieben: links die leere Wohnung, rechts die eingerichtete" aria-valuetext="52 Prozent leere Wohnung">
+    <span class="bar"></span>
+    <span class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 3 10l4 5M13 5l4 5-4 5"/></svg></span>
+    <span class="tag l">Leer</span>
+    <span class="tag r">Eingerichtet</span>
+  </div>
+  <figcaption>Schieber ziehen: links die leere Wohnung, rechts dieselbe im Stil Warm Modern. Beide Bilder stammen aus dem Prototyp.<span class="nur-schmal"> Er läuft im Browser, ohne Konto und ohne Installation.</span></figcaption>
+</figure>
+
+<div class="wrap">
+  <ul class="wege vier">
+    <li><a href="studios.html"><h2>Studios</h2><p>Für Innenarchitektur und Einrichtung: Zeig deinen Kunden mehrere Entwürfe zum Begehen, bevor du einen ausarbeitest.</p></a></li>
+    <li><a href="bautraeger.html"><h2>Bauträger</h2><p>Interessenten gehen durch die eingerichtete Wohnung, bevor sie gebaut ist.</p></a></li>
+    <li><a href="makler.html"><h2>Makler</h2><p>Bilder, Grundriss und Video fürs Exposé, bevor es etwas zu fotografieren gibt.</p></a></li>
+    <li><a href="privat.html"><h2>Privat</h2><p>Sieh vor dem Umzug, was hineinpasst und was es ungefähr kostet.</p></a></li>
+  </ul>
+</div>
+
+<section id="rundgang" class="dunkel">
+  <div class="wrap">
+    <div class="head"><h2>In 23&nbsp;Sekunden von der leeren Wohnung bis zum Abend</h2></div>
+    <figure>
+      <div class="film" id="film">
+        <img src="img/rundgang-poster-640.webp" srcset="img/rundgang-poster-640.webp 640w, img/rundgang-poster-1280.webp 1280w" sizes="(min-width: 1400px) 1320px, 94vw" width="1280" height="720" alt="Standbild aus dem Film: der eingerichtete Wohnraum der Beispielwohnung" loading="lazy" decoding="async">
+        <video controls muted playsinline preload="none" width="1280" height="720" aria-label="Film ohne Ton: Rundgang durch die Beispielwohnung" aria-describedby="film-inhalt">
+          <source src="video/rundgang.mp4" type="video/mp4">
+        </video>
+        <button type="button" hidden><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6L16.6 10z" fill="currentColor"/></svg><b>Film abspielen</b></span></button>
+      </div>
+      <figcaption class="film-fuss">
+        <p id="film-inhalt"><b>Im Film:</b> Die leere Wohnung richtet sich ein. Dann geht es durch Wohnraum, Essplatz und Schlafzimmer. Derselbe Blick wechselt durch sieben Stile, zum Schluss wird es Abend. Ohne Ton, aufgenommen im Prototyp.</p>
+        <div>
+          <p>In der App führt dich der Rundgang über fünf Stationen, vom Eingang bis zum Bett. An jeder steht ein Satz mit einer gemessenen Zahl.</p>
+          <div class="cta"><a class="btn" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=uebersicht&amp;plan=beispiel&amp;rundgang=1">Geführten Rundgang starten</a></div>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="aufteilungen" class="alt">
+  <div class="wrap">
+    <div class="kopf-zeile">
+      <div class="head">
+        <h2>Acht Aufteilungen für denselben Grundriss</h2>
+        <p>Großer Esstisch, Fernsehplatz, Schreibtisch: Alles zusammen passt selten. Jede Aufteilung setzt einen Schwerpunkt und sagt, worauf du dafür verzichtest. Wie viele es bei dir sind, hängt vom Plan ab.</p>
+      </div>
+      <div class="pfeile" data-fuer="karten" hidden>
+        <button type="button" aria-label="Vorherige Aufteilungen" aria-controls="karten"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button type="button" aria-label="Weitere Aufteilungen" aria-controls="karten"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <ul class="entwuerfe" id="karten" tabindex="0" aria-label="Acht Aufteilungen, seitlich verschiebbar">
+    <li class="entwurf">
+      <img src="img/plaene/entwurf-nische.svg" width="754" height="1034" alt="Grundriss von oben: Schreibtisch neben der Tür, Sofa gegenüber an der Wand, Esstisch am Fenster" loading="lazy" decoding="async">
+      <p class="start">Startvorschlag</p>
+      <h3>Gemütlich mit Arbeitsnische</h3>
+      <p>Der Schreibtisch steht gleich neben der Tür, das Sofa mit dem Rücken an der ruhigen Wand gegenüber.</p>
+      <dl>
+        <div><dt>Gedacht für</dt><dd>Paare und Singles, die fernsehen, lesen und ab und zu zu Hause arbeiten.</dd></div>
+        <div><dt>Der Kompromiss</dt><dd>Der Schreibtisch braucht gutes Licht, der Fernseher sitzt etwas seitlich vom Sofa.</dd></div>
+      </dl>
+      <a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=uebersicht&amp;plan=beispiel" aria-label="Gemütlich mit Arbeitsnische in 3D ansehen">In 3D ansehen</a>
+    </li>
+    <li class="entwurf">
+      <img src="img/plaene/entwurf-ausgewogen.svg" width="754" height="1034" alt="Grundriss von oben: Sofa gegenüber dem Fernseher, Esstisch am Fenster" loading="lazy" decoding="async">
+      <h3>Fernsehabend</h3>
+      <p>Das Sofa steht genau gegenüber dem Fernseher, der Essplatz am Fenster.</p>
+      <dl>
+        <div><dt>Gedacht für</dt><dd>alle, die abends zuerst aufs Sofa wollen, allein, zu zweit oder mit der Familie.</dd></div>
+        <div><dt>Der Kompromiss</dt><dd>Kein Arbeitsplatz im Wohnraum.</dd></div>
+      </dl>
+      <a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=0&amp;ansicht=uebersicht&amp;plan=beispiel" aria-label="Fernsehabend in 3D ansehen">In 3D ansehen</a>
+    </li>
+    <li class="entwurf">
+      <img src="img/plaene/entwurf-gesellig.svg" width="754" height="1034" alt="Grundriss von oben: langer Esstisch mit sechs Stühlen nah an der Küche, Sofa mit 210 cm an der Wand" loading="lazy" decoding="async">
+      <h3>Lange Tafel</h3>
+      <p>Der große Esstisch steht nah an der Küche. Kochen, essen und reden gehen ineinander über.</p>
+      <dl>
+        <div><dt>Gedacht für</dt><dd>Gastgeber und Familien, die am Tisch leben.</dd></div>
+        <div><dt>Der Kompromiss</dt><dd>Kein Fernsehplatz, kein Arbeitsplatz im Wohnraum, und der Tisch nimmt viel Fläche ein.</dd></div>
+      </dl>
+      <a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=1&amp;ansicht=uebersicht&amp;plan=beispiel" aria-label="Lange Tafel in 3D ansehen">In 3D ansehen</a>
+    </li>
+    <li class="entwurf">
+      <img src="img/plaene/entwurf-arbeiten.svg" width="754" height="1034" alt="Grundriss von oben: großer Schreibtisch am Fenster, Sofa an der anderen Wand" loading="lazy" decoding="async">
+      <h3>Arbeiten am Fenster</h3>
+      <p>Ein großer Schreibtisch mit Tageslicht von der Seite, das Sofa steht an der anderen Wand.</p>
+      <dl>
+        <div><dt>Gedacht für</dt><dd>alle, die an den meisten Tagen zu Hause arbeiten.</dd></div>
+        <div><dt>Der Kompromiss</dt><dd>Kein Fernsehplatz, und die Arbeit bleibt vom Sofa aus sichtbar.</dd></div>
+      </dl>
+      <a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=2&amp;ansicht=uebersicht&amp;plan=beispiel" aria-label="Arbeiten am Fenster in 3D ansehen">In 3D ansehen</a>
+    </li>
+    <li class="entwurf">
+      <img src="img/plaene/entwurf-garten.svg" width="754" height="1034" alt="Grundriss von oben: Sofa frei im Raum mit Blick zum großen Fenster" loading="lazy" decoding="async">
+      <h3>Blick nach draußen</h3>
+      <p>Das Sofa steht frei im Raum und schaut durch das große Fenster ins Freie.</p>
+      <dl>
+        <div><dt>Gedacht für</dt><dd>alle, die lieber lesen und reden als fernsehen.</dd></div>
+        <div><dt>Der Kompromiss</dt><dd>Kein Fernsehplatz, und das Sofa ist auch von hinten zu sehen.</dd></div>
+      </dl>
+      <a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=4&amp;ansicht=uebersicht&amp;plan=beispiel" aria-label="Blick nach draußen in 3D ansehen">In 3D ansehen</a>
+    </li>
+    <li class="entwurf">
+      <img src="img/plaene/entwurf-runde.svg" width="754" height="1034" alt="Grundriss von oben: zwei Sofas über Eck und ein langer Esstisch" loading="lazy" decoding="async">
+      <h3>Große Runde</h3>
+      <p>Zwei Sofas über Eck, dazu ein langer Esstisch. Hier sitzt man sich zugewandt.</p>
+      <dl>
+        <div><dt>Gedacht für</dt><dd>Spieleabende, Familienbesuch und viele Gäste.</dd></div>
+        <div><dt>Der Kompromiss</dt><dd>Kein Fernsehplatz und kein Arbeitsplatz im Wohnraum.</dd></div>
+      </dl>
+      <a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=5&amp;ansicht=uebersicht&amp;plan=beispiel" aria-label="Große Runde in 3D ansehen">In 3D ansehen</a>
+    </li>
+    <li class="entwurf">
+      <img src="img/plaene/entwurf-bibliothek.svg" width="754" height="1034" alt="Grundriss von oben: Regalwand mit eingebautem Schreibtisch und Leseplatz" loading="lazy" decoding="async">
+      <h3>Bücherwand</h3>
+      <p>Eine Wand voller Regale, der Schreibtisch ist gleich mit eingebaut, dazu ein Leseplatz am Fenster.</p>
+      <dl>
+        <div><dt>Gedacht für</dt><dd>Leser und alle, die viel verstauen wollen.</dd></div>
+        <div><dt>Der Kompromiss</dt><dd>Kein Fernsehplatz, und die Regalwand kostet mehr als ein Lowboard.</dd></div>
+      </dl>
+      <a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=6&amp;ansicht=uebersicht&amp;plan=beispiel" aria-label="Bücherwand in 3D ansehen">In 3D ansehen</a>
+    </li>
+    <li class="entwurf">
+      <img src="img/plaene/entwurf-tausch.svg" width="754" height="1034" alt="Grundriss von oben: Esstisch an der Terrassentür, Sitzgruppe im hellen Teil des Raums" loading="lazy" decoding="async">
+      <h3>Essen an der Terrasse</h3>
+      <p>Der Esstisch steht an der Terrassentür, die Sitzgruppe im hellsten Teil des Raums.</p>
+      <dl>
+        <div><dt>Gedacht für</dt><dd>alle, die viel draußen sind und gern lange essen.</dd></div>
+        <div><dt>Der Kompromiss</dt><dd>Kein Fernsehplatz, und der Weg von der Küche zum Tisch ist länger.</dd></div>
+      </dl>
+      <a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=7&amp;ansicht=uebersicht&amp;plan=beispiel" aria-label="Essen an der Terrasse in 3D ansehen">In 3D ansehen</a>
+    </li>
+  </ul>
+</section>
+
+<section id="gruende">
+  <div class="wrap gruende">
+    <div class="head">
+      <h2>Warum das Sofa genau hier steht</h2>
+      <p>Tipp Sofa, Esstisch, Schreibtisch, Bett, Kleiderschrank oder Küche an, und die App sagt, warum das Möbel dort steht. Die Zahlen misst sie in deinem Grundriss. So klingt das im Startvorschlag der Beispielwohnung:</p>
+    </div>
+    <figure>
+      <div class="plan-bild"><img src="img/plaene/laufwege.svg" width="754" height="1034" alt="Grundriss mit gestrichelten Wegen von der Wohnungstür zu Sofa, Küche, Terrasse, Bad und Schlafzimmer, an der engsten Stelle jedes Wegs steht die Breite. Sofa, Esstisch und Schreibtisch sind nummeriert" loading="lazy" decoding="async"></div>
+      <figcaption>Gestrichelt sind die Laufwege, die Zahl steht an der engsten Stelle. Im Wohnraum sind das <span data-satz="nische.weg">90&nbsp;cm</span>, am besetzten Schreibtisch vorbei <span data-satz="nische.wegBeiArbeit">70&nbsp;cm</span>, auf dem Weg zum Bett <span data-satz="nische.wegSchlafen">90&nbsp;cm</span>.</figcaption>
+    </figure>
+    <div>
+      <ol class="zeilen nummern">
+        <li><h3>Sofa</h3><p data-satz="nische.sofa">Mit dem Rücken zur ruhigen Wand und Blick ins Licht. Zum Couchtisch sind es 40&nbsp;cm, zum Fernseher 2,3&nbsp;m, gut für 55&nbsp;Zoll.</p></li>
+        <li><h3>Esstisch</h3><p data-satz="nische.table">Platz für vier, 1,3&nbsp;m von der Küche entfernt: kurze Wege beim Decken. Auf den Seiten mit Stühlen ist ab Tischkante mindestens 1&nbsp;m frei, so lässt sich jeder Stuhl zurückschieben.</p></li>
+        <li><h3>Schreibtisch</h3><p data-satz="nische.desk">Gleich neben der Wohnungstür und 2&nbsp;m vom Sofa entfernt: So kommen sich Arbeit und Feierabend nicht in die Quere. Für den Stuhl sind 1,3&nbsp;m frei.</p></li>
+      </ol>
+      <p class="umstellen">Der Platz gefällt dir nicht? Sofa und Schreibtisch kannst du an eine andere Wand stellen. Angeboten wird nur, wo die Wege frei bleiben. Hier passt das Sofa auch an die Außenwand.</p>
+    </div>
+  </div>
+</section>
+
+<section id="wand" class="alt">
+  <div class="wrap spalten">
+    <div class="head">
+      <h2>Verschieb eine Wand, die Einrichtung zieht mit</h2>
+      <p>Hier rückt die Wand am Schlafzimmer um 50&nbsp;cm. Das Schlafzimmer wächst von 11,1 auf 12,9&nbsp;m², der Wohnraum verliert rund 2,7&nbsp;m². Beide Folgen siehst du sofort im Plan.</p>
+    </div>
+    <div class="wandel">
+      <figure>
+        <div class="plan-bild"><img src="img/plaene/wand-vorher.svg" width="754" height="1034" alt="Grundriss vor der Änderung: Schlafzimmer 3,26 m tief, Schreibtisch neben der Tür, Esstisch 160 x 90 cm am Fenster" loading="lazy" decoding="async"></div>
+        <figcaption><b>Vorher.</b> Kleiderschrank 205&nbsp;cm, Schreibtisch 120&nbsp;cm neben der Tür, Sofa an der linken Wand.</figcaption>
+      </figure>
+      <figure>
+        <div class="plan-bild"><img src="img/plaene/wand-nachher.svg" width="754" height="1034" alt="Grundriss nach der Änderung: Schlafzimmer 3,76 m tief, längerer Kleiderschrank, Sofa und Schreibtisch an anderen Wänden" loading="lazy" decoding="async"></div>
+        <figcaption><b>Nachher.</b> Kleiderschrank 300&nbsp;cm, dafür Kommode 80 statt 120&nbsp;cm. Sofa und Schreibtisch wechseln den Platz: Das Sofa misst noch 190 statt 210&nbsp;cm, der Schreibtisch jetzt 140&nbsp;cm.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="eigener-grundriss">
+  <div class="wrap spalten">
+    <div class="head">
+      <h2>So kommt deine Wohnung hinein</h2>
+      <p>Du wählst, womit du anfängst: mit einem Bild vom Plan oder mit dem Handy in der Wohnung. Zum Üben liegt ein Plan bereit, an dem dir die App jeden Schritt vormacht.</p>
+      <div class="cta"><a class="btn primary" href="app/#nachzeichnen=privat">Eigenen Grundriss nachzeichnen</a><a class="btn" href="app/#aufnehmen=privat">Mit dem Handy aufnehmen</a></div>
+      <ol class="folge" aria-label="Vom Bild zum eingerichteten Plan">
+        <li><img src="img/plaene/schritt-vorlage.svg" width="754" height="1034" alt="Grundriss als Bild, so wie er auf Papier vorliegt" loading="lazy" decoding="async"><p>Dein Bild</p></li>
+        <li><img src="img/plaene/schritt-waende.svg" width="754" height="1034" alt="Dasselbe Bild mit nachgezeichneten Wänden und Eckpunkten" loading="lazy" decoding="async"><p>Nachgezeichnet</p></li>
+        <li><img src="img/plaene/entwurf-nische.svg" width="754" height="1034" alt="Derselbe Grundriss mit Möbeln in allen Räumen" loading="lazy" decoding="async"><p>Eingerichtet</p></li>
+      </ol>
+    </div>
+    <div>
+      <ol class="zeilen nummern">
+        <li><h3>Bild laden, Maß setzen</h3><p>PNG, JPG oder WebP. Du gibst eine Länge an, die du kennst, etwa eine Wand mit 3,45&nbsp;m. Danach stimmt der Maßstab.</p></li>
+        <li><h3>Wände ziehen</h3><p>Du klickst von Ecke zu Ecke über das Bild. Längen lassen sich auch als Zahl eintragen.</p></li>
+        <li><h3>Türen und Fenster setzen</h3><p>Ein Klick auf die Wand genügt. Breite und Anschlag änderst du danach.</p></li>
+        <li><h3>Räume benennen, einrichten lassen</h3><p>Wohnen, Schlafen, Bad, Flur, die Küche offen oder als eigenes Zimmer. Danach stehen die Aufteilungen für deine Wohnung bereit.</p></li>
+      </ol>
+      <p class="mt">Kein Plan zur Hand? Nimm die Wohnung mit dem Handy auf, leer oder möbliert. Du zielst auf Ecken, Türen und Fenster, die App zeichnet daraus den Grundriss und lässt deine Möbel weg. Das ist noch in Erprobung, die Maße sind ungefähr.</p>
+      <p class="fine mt">Heute gehen gerade Wände, waagerecht und senkrecht. <a href="#stand">Alle Grenzen auf einen Blick</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="stile" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Derselbe Raum, sieben Stile</h2>
+      <p>Gleicher Blick, andere Möbel, Böden und Farben. Zu jedem Stil gehören drei Farbwelten.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Stil wählen">
+      <input type="radio" name="stil" id="s1" checked>
+      <input type="radio" name="stil" id="s2">
+      <input type="radio" name="stil" id="s3">
+      <input type="radio" name="stil" id="s4">
+      <input type="radio" name="stil" id="s5">
+      <input type="radio" name="stil" id="s6">
+      <input type="radio" name="stil" id="s7">
+      <div class="chips">
+        <label for="s1">Warm Modern</label>
+        <label for="s2">Skandinavisch</label>
+        <label for="s3">Japandi</label>
+        <label for="s4">Landhaus</label>
+        <label for="s5">Mid-Century</label>
+        <label for="s6">Klassisch</label>
+        <label for="s7">Industrial</label>
+      </div>
+      <div class="body split">
+        <div class="stage">
+          <img class="o1" src="img/stil-warm-640.webp" srcset="img/stil-warm-640.webp 640w, img/stil-warm-960.webp 960w, img/stil-warm-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Wohnraum im Stil Warm Modern: helles Sofa mit Terrakotta-Kissen, Eichentisch, heller Teppich" loading="lazy" decoding="async">
+          <img class="o2" src="img/stil-skandi-640.webp" srcset="img/stil-skandi-640.webp 640w, img/stil-skandi-960.webp 960w, img/stil-skandi-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Derselbe Wohnraum im Stil Skandinavisch: weiß, helles Holz, Kissen in Nebelblau, grauer Teppich" loading="lazy" decoding="async">
+          <img class="o3" src="img/stil-japandi-640.webp" srcset="img/stil-japandi-640.webp 640w, img/stil-japandi-960.webp 960w, img/stil-japandi-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Derselbe Wohnraum im Stil Japandi: niedrige Möbel in Eiche, Papierleuchte, gedeckte Grüntöne" loading="lazy" decoding="async">
+          <img class="o4" src="img/stil-landhaus-640.webp" srcset="img/stil-landhaus-640.webp 640w, img/stil-landhaus-960.webp 960w, img/stil-landhaus-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Derselbe Wohnraum im Stil Landhaus: breite Dielen, Leinensofa, blaue Kissen" loading="lazy" decoding="async">
+          <img class="o5" src="img/stil-midcentury-640.webp" srcset="img/stil-midcentury-640.webp 640w, img/stil-midcentury-960.webp 960w, img/stil-midcentury-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Derselbe Wohnraum im Stil Mid-Century: petrolfarbenes Sofa, Nussbaum, Kissen in Orange und Senf" loading="lazy" decoding="async">
+          <img class="o6" src="img/stil-klassik-640.webp" srcset="img/stil-klassik-640.webp 640w, img/stil-klassik-960.webp 960w, img/stil-klassik-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Derselbe Wohnraum im Stil Klassisch: Fischgrätparkett, dunkles Holz, cremefarbenes Sofa" loading="lazy" decoding="async">
+          <img class="o7" src="img/stil-industrial-640.webp" srcset="img/stil-industrial-640.webp 640w, img/stil-industrial-960.webp 960w, img/stil-industrial-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Derselbe Wohnraum im Stil Industrial: Sichtestrich, schwarze Fensterrahmen, cognacfarbenes Sofa" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="pane note o1">
+            <h3>Warm Modern</h3>
+            <p class="mat">Greige, Eiche, Terrakotta</p>
+            <p>Ruhige, warme Töne und weiche Formen. Wirkt wohnlich und zeitgemäß, passt zu fast jeder Wohnung.</p>
+            <p class="fine">Farbwelten: Sand und Terrakotta, Salbei und Eiche, Kakao und Creme</p>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=begehen&amp;plan=beispiel">In diesem Stil öffnen</a></p>
+          </div>
+          <div class="pane note o2">
+            <h3>Skandinavisch</h3>
+            <p class="mat">Weiß, helles Holz, Nebelblau</p>
+            <p>Hell, leicht und aufgeräumt. Macht kleine und dunklere Wohnungen größer und freundlicher.</p>
+            <p class="fine">Farbwelten: Nordlicht, Birke und Salbei, Graphit und Senf</p>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=skandi&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=begehen&amp;plan=beispiel">In diesem Stil öffnen</a></p>
+          </div>
+          <div class="pane note o3">
+            <h3>Japandi</h3>
+            <p class="mat">Eiche, Leinen, Moos, Tusche</p>
+            <p>Japanische Ruhe trifft nordische Wärme: wenige, niedrige Möbel und viel freie Fläche. Für alle, die Ordnung und Stille mögen.</p>
+            <p class="fine">Farbwelten: Stein und Moos, Reispapier, Tusche</p>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=japandi&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=begehen&amp;plan=beispiel">In diesem Stil öffnen</a></p>
+          </div>
+          <div class="pane note o4">
+            <h3>Landhaus</h3>
+            <p class="mat">Leinen, Salbei, Rahmenfronten</p>
+            <p>Gemütlich und bodenständig, ohne altmodisch zu sein: breite Dielen, Fronten mit Rahmen, Leinen und warmes Messing.</p>
+            <p class="fine">Farbwelten: Leinen und Salbei, Kornblume, Ziegel und Creme</p>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=landhaus&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=begehen&amp;plan=beispiel">In diesem Stil öffnen</a></p>
+          </div>
+          <div class="pane note o5">
+            <h3>Mid-Century</h3>
+            <p class="mat">Nussbaum, Petrol, Senf, Messing</p>
+            <p>Möbel der 50er und 60er: Nussbaum, ausgestellte Beine und kräftige Farben. Für alle, die Charakter statt Zurückhaltung wollen.</p>
+            <p class="fine">Farbwelten: Petrol und Senf, Senf und Nussbaum, Rost und Oliv</p>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=midcentury&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=begehen&amp;plan=beispiel">In diesem Stil öffnen</a></p>
+          </div>
+          <div class="pane note o6">
+            <h3>Klassisch</h3>
+            <p class="mat">Creme, dunkles Holz, Fischgrät</p>
+            <p>Ruhige Eleganz mit Symmetrie: Fischgrätparkett, Rahmenfronten, dunkles Holz und Messing. Für Altbau und alle, die es gediegen mögen.</p>
+            <p class="fine">Farbwelten: Creme und Messing, Flaschengrün, Tabak und Bordeaux</p>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=klassik&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=begehen&amp;plan=beispiel">In diesem Stil öffnen</a></p>
+          </div>
+          <div class="pane note o7">
+            <h3>Industrial</h3>
+            <p class="mat">Sichtbeton, Backstein, Stahl, Leder</p>
+            <p>Loft-Charakter mit rohen Oberflächen und schwarzem Stahl. Am stärksten in hohen, hellen Räumen.</p>
+            <p class="fine">Farbwelten: Beton und Cognac, Stahl und Petrol, Kohle und Rost</p>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=industrial&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=begehen&amp;plan=beispiel">In diesem Stil öffnen</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="budgets">
+  <div class="wrap">
+    <div class="head">
+      <h2>Dieselbe Wohnung in drei Budgets</h2>
+      <p>Zuerst steht der Betrag für die Einrichtung allein: Möbel, Leuchten, Textilien und Dekoration. Küche, Bad und Böden folgen darunter, in Mietwohnungen sind sie oft schon da.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Budget wählen">
+      <input type="radio" name="budget" id="b1">
+      <input type="radio" name="budget" id="b2" checked>
+      <input type="radio" name="budget" id="b3">
+      <div class="chips">
+        <label for="b1">Budget</label>
+        <label for="b2">Standard</label>
+        <label for="b3">Luxus</label>
+      </div>
+      <div class="body split">
+        <div class="stage">
+          <img class="o1" src="img/stufe-budget-640.webp" srcset="img/stufe-budget-640.webp 640w, img/stufe-budget-960.webp 960w, img/stufe-budget-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Wohnküche in der Stufe Budget, mit einfachen Fronten und wenigen Möbeln" loading="lazy" decoding="async">
+          <img class="o2" src="img/stufe-standard-640.webp" srcset="img/stufe-standard-640.webp 640w, img/stufe-standard-960.webp 960w, img/stufe-standard-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Dieselbe Wohnküche in der Stufe Standard, mit Holzmöbeln und Teppich" loading="lazy" decoding="async">
+          <img class="o3" src="img/stufe-luxus-640.webp" srcset="img/stufe-luxus-640.webp 640w, img/stufe-luxus-960.webp 960w, img/stufe-luxus-1280.webp 1280w" sizes="(min-width: 1000px) min(60vw, 850px), calc(100vw - 40px)" width="1280" height="800" alt="Dieselbe Wohnküche in der Stufe Luxus, mit hochwertigen Fronten und Leuchten" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="pane note o1">
+            <h3>Budget: <span data-wert="nische.budget.einrichtung">2.960&nbsp;€</span> für die Einrichtung</h3>
+            <p class="mat">Solide Basis, wenige Teile</p>
+            <dl class="sum">
+              <dt class="teil">Möbel</dt><dd data-wert="nische.budget.moebel">2.240&nbsp;€</dd>
+              <dt class="teil">Leuchten, Textilien, Dekoration</dt><dd data-wert="nische.budget.lichtTextilDeko">720&nbsp;€</dd>
+              <dt class="trenn">Falls nötig: Küche und Bad</dt><dd class="trenn" data-wert="nische.budget.kuecheBad">3.575&nbsp;€</dd>
+              <dt>Falls nötig: Böden, Wände, Türen</dt><dd data-wert="nische.budget.ausbau">4.910&nbsp;€</dd>
+              <dt class="total">Alles zusammen</dt><dd class="total" data-wert="nische.budget.summe">11.445&nbsp;€</dd>
+            </dl>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=budget&amp;vorschlag=3&amp;ansicht=uebersicht&amp;plan=beispiel">In der Stufe Budget öffnen</a></p>
+          </div>
+          <div class="pane note o2">
+            <h3>Standard: <span data-wert="nische.standard.einrichtung">12.655&nbsp;€</span> für die Einrichtung</h3>
+            <p class="mat">Wohnlich, gute Materialien</p>
+            <dl class="sum">
+              <dt class="teil">Möbel</dt><dd data-wert="nische.standard.moebel">8.885&nbsp;€</dd>
+              <dt class="teil">Leuchten, Textilien, Dekoration</dt><dd data-wert="nische.standard.lichtTextilDeko">3.770&nbsp;€</dd>
+              <dt class="trenn">Falls nötig: Küche und Bad</dt><dd class="trenn" data-wert="nische.standard.kuecheBad">11.850&nbsp;€</dd>
+              <dt>Falls nötig: Böden, Wände, Türen</dt><dd data-wert="nische.standard.ausbau">9.985&nbsp;€</dd>
+              <dt class="total">Alles zusammen</dt><dd class="total" data-wert="nische.standard.summe">34.490&nbsp;€</dd>
+            </dl>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=uebersicht&amp;plan=beispiel">In der Stufe Standard öffnen</a></p>
+          </div>
+          <div class="pane note o3">
+            <h3>Luxus: <span data-wert="nische.luxus.einrichtung">45.330&nbsp;€</span> für die Einrichtung</h3>
+            <p class="mat">Maßarbeit, Naturstein, Licht</p>
+            <dl class="sum">
+              <dt class="teil">Möbel</dt><dd data-wert="nische.luxus.moebel">30.530&nbsp;€</dd>
+              <dt class="teil">Leuchten, Textilien, Dekoration</dt><dd data-wert="nische.luxus.lichtTextilDeko">14.800&nbsp;€</dd>
+              <dt class="trenn">Falls nötig: Küche und Bad</dt><dd class="trenn" data-wert="nische.luxus.kuecheBad">28.280&nbsp;€</dd>
+              <dt>Falls nötig: Böden, Wände, Türen</dt><dd data-wert="nische.luxus.ausbau">20.155&nbsp;€</dd>
+              <dt class="total">Alles zusammen</dt><dd class="total" data-wert="nische.luxus.summe">93.765&nbsp;€</dd>
+            </dl>
+            <p class="more"><a class="link" href="app/#rolle=privat&amp;stil=warm&amp;stufe=luxus&amp;vorschlag=3&amp;ansicht=uebersicht&amp;plan=beispiel">In der Stufe Luxus öffnen</a></p>
+          </div>
+          <p class="fine mt">Richtwerte für die Beispielwohnung mit 51,5&nbsp;m², Aufteilung Gemütlich mit Arbeitsnische. Keine Angebote, keine konkreten Produkte. In der App schaltest du zwischen beiden Summen um.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vergleich" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Was anders ist, und was andere besser können</h2>
+      <p>Nach öffentlichen Angaben der Anbieter, nicht selbst getestet. Stand Dezember 2026. Einzelne Anbieter weichen davon ab.</p>
+    </div>
+    <div class="tbl karten" tabindex="0" role="region" aria-label="Vergleich mit anderen Werkzeugen">
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader"><span class="sr">Merkmal</span></th>
+            <th scope="col" role="columnheader" class="us">AI Homeplaner</th>
+            <th scope="col" role="columnheader">Raumplaner</th>
+            <th scope="col" role="columnheader">KI-Bildgenerator</th>
+            <th scope="col" role="columnheader">Rendering vom Dienstleister</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Aufteilungen</th><td role="cell" class="us" data-bei="AI Homeplaner">Bis zu acht, jede mit Begründung und Kompromiss</td><td role="cell" data-bei="Raumplaner">Je nach Anbieter</td><td role="cell" data-bei="KI-Bildgenerator">Je nach Eingabe</td><td role="cell" data-bei="Dienstleister">Nach Auftrag</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Umplanen</th><td role="cell" class="us" data-bei="AI Homeplaner">Rückt eine Wand, bleibt stehen, was noch passt. Einzelne Möbel nicht frei</td><td role="cell" data-bei="Raumplaner">Frei von Hand</td><td role="cell" data-bei="KI-Bildgenerator">Neues Bild nötig</td><td role="cell" data-bei="Dienstleister">Korrektur oder neuer Auftrag</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Kosten</th><td role="cell" class="us" data-bei="AI Homeplaner">Richtwerte je Position in drei Budgets</td><td role="cell" data-bei="Raumplaner">Teils über Produktkataloge</td><td role="cell" data-bei="KI-Bildgenerator">Meist nicht</td><td role="cell" data-bei="Dienstleister">Nicht Teil des Bildes</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Fotorealismus</th><td role="cell" class="us" data-bei="AI Homeplaner">Nein, Darstellung in Echtzeit</td><td role="cell" data-bei="Raumplaner">Je nach Werkzeug gerenderte Bilder</td><td role="cell" data-bei="KI-Bildgenerator">Hoch</td><td role="cell" data-bei="Dienstleister">Sehr hoch</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Kaufbare Produkte</th><td role="cell" class="us" data-bei="AI Homeplaner">Nein, neutrale Möbel mit Richtwert</td><td role="cell" data-bei="Raumplaner">Bei einzelnen Anbietern</td><td role="cell" data-bei="KI-Bildgenerator">Bei einzelnen Anbietern</td><td role="cell" data-bei="Dienstleister">Nein</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="stand">
+  <div class="wrap">
+    <div class="head">
+      <h2>Was heute geht, und was noch nicht</h2>
+      <p>Der Homeplaner ist ein Prototyp. Die Möbel setzt heute ein festes Regelwerk, noch keine KI.</p>
+    </div>
+    <div class="two frei">
+      <div>
+        <h3>Geht heute</h3>
+        <ul class="checks">
+          <li>Eigenen Grundriss nachzeichnen, Wände waagerecht und senkrecht</li>
+          <li>Bis zu acht Aufteilungen, am Rechner bis zu vier nebeneinander vergleichen, am Handy zwei</li>
+          <li>Begründung zu Sofa, Tischen, Bett, Schrank und Küche, Laufwege mit der engsten Stelle</li>
+          <li>Sofa und Schreibtisch an eine andere Wand stellen</li>
+          <li>Zimmer als Eltern-, Kinder-, Gäste- oder Arbeitszimmer einrichten, Schlafplatz auch in der Ein-Zimmer-Wohnung</li>
+          <li>Wände, Fenster und Türen ändern, mit Rückgängig</li>
+          <li>Sieben Stile, drei Budgets, Licht von morgens bis nachts</li>
+          <li>Geführter Rundgang, auch am Handy</li>
+          <li>Bild, Möbelliste und gedruckten Vergleich mitnehmen</li>
+          <li>Exposé-Paket mit Bildern, Grundriss, Collagen und Video</li>
+          <li>Link zum Ansehen, Kommentare und Auswahl kommen als Link zurück</li>
+        </ul>
+      </div>
+      <div>
+        <h3>In Erprobung</h3>
+        <ul class="checks open">
+          <li><a href="app/#aufnehmen=privat">Wohnung mit dem Handy aufnehmen</a>: Du zielst auf Ecken, Türen und Fenster, die App zeichnet daraus den Grundriss</li>
+          <li><a href="app/#erkennen=privat">Grundriss mit deiner KI erkennen</a>: Claude oder ChatGPT liest das Bild, die App baut aus der Antwort die Wohnung</li>
+        </ul>
+        <h3>Geplant, noch nicht gebaut</h3>
+        <ul class="checks open">
+          <li>Erkennung des Grundrisses direkt in der App, ohne eigenes KI-Konto</li>
+          <li>Schräge und runde Wände, PDF direkt laden</li>
+          <li>Wohnungen über zwei Etagen</li>
+          <li>Eigene Raumart für das Gäste-WC, heute kann dort eine Dusche stehen</li>
+          <li>Möbel frei verschieben und eigene Möbel eintragen</li>
+          <li>Fertige PDF-Mappe und eigenes Logo im Kundenlink</li>
+          <li>Gemeinsame Ablage für Projekte und Kommentare, dazu Konten und Bezahlung</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preise" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Geplante Preise</h2>
+      <p>So soll es zum Start aussehen. Der Prototyp ist kostenlos, kaufen lässt sich noch nichts.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Preise für">
+      <input type="radio" name="preis" id="p1" checked>
+      <input type="radio" name="preis" id="p2">
+      <input type="radio" name="preis" id="p3">
+      <div class="chips">
+        <label for="p1">Studios und Büros</label>
+        <label for="p2">Bauträger</label>
+        <label for="p3">Privat</label>
+      </div>
+      <div class="body">
+        <div class="pane o1">
+          <div class="two">
+            <article class="price">
+              <h3>Projekt <span class="planned">geplant</span></h3>
+              <p class="amt">49&nbsp;€ <small>je Projekt</small></p>
+              <p class="per">Für das erste Projekt und seltene Nutzung. Gilt 6 Monate.</p>
+              <ul class="checks">
+                <li>1 Projekt, beliebig viele Varianten</li>
+                <li>Kundenlink mit Kommentaren</li>
+                <li>Bilder und Möbelliste zum Weitergeben</li>
+                <li>Exposé-Paket mit Bildern, Collagen und Video</li>
+                <li class="spaeter">PDF-Mappe</li>
+              </ul>
+            </article>
+            <article class="price">
+              <h3>Solo <span class="planned">geplant</span></h3>
+              <p class="amt">39&nbsp;€ <small>im Monat</small></p>
+              <p class="per">Für Ein-Personen-Büros. Bei Jahreszahlung, sonst 49&nbsp;€ im Monat.</p>
+              <ul class="checks">
+                <li>Alles aus dem Tarif Projekt</li>
+                <li class="spaeter">1 Platz, 10 aktive Projekte</li>
+                <li class="spaeter">Eigenes Logo im Kundenlink</li>
+              </ul>
+            </article>
+          </div>
+          <p class="fine"><span class="kreis"></span>Kreis: kommt bis zum Start. Preise zuzüglich Umsatzsteuer. Kunden sehen und kommentieren in allen Tarifen kostenlos.</p>
+          <p class="fine">Für Teams ist ein Tarif mit 99&nbsp;€ im Monat geplant, sobald Projekte gemeinsam bearbeitet werden können.</p>
+        </div>
+        <div class="pane o2">
+          <div class="angebot">
+            <div>
+              <h3>Bauvorhaben <span class="planned">geplant</span></h3>
+              <p class="amt">990&nbsp;€ <small>netto je Bauvorhaben</small></p>
+            </div>
+            <div>
+              <p>Für ein Bauvorhaben mit bis zu 4 Wohnungstypen. Jeder weitere Typ 149&nbsp;€.</p>
+              <ul class="checks mt">
+                <li>Grundrisse legt unser Team an</li>
+                <li>Begehbares Modell je Wohnungstyp</li>
+                <li>Alle Stile und Budgets</li>
+                <li>Link für Interessenten</li>
+                <li>Exposé-Paket je Wohnungstyp</li>
+              </ul>
+              <p class="mt"><a class="link" href="bautraeger.html">So läuft ein Bauvorhaben ab</a></p>
+            </div>
+          </div>
+          <p class="fine">Preise zuzüglich Umsatzsteuer, vorab zahlbar.</p>
+        </div>
+        <div class="pane o3">
+          <div class="grid3">
+            <article class="price">
+              <h3>Gratis <span class="planned">geplant</span></h3>
+              <p class="amt">0&nbsp;€</p>
+              <p class="per">Zum Ausprobieren, ohne Konto.</p>
+              <ul class="checks">
+                <li>Beispielwohnung mit allen Stilen</li>
+                <li>Eigene Wohnung: 1 Wohnung, 1 Stil</li>
+                <li>Geführter Rundgang mit fünf Stationen</li>
+                <li class="spaeter">Gesamtbudget als Spanne</li>
+              </ul>
+            </article>
+            <article class="price">
+              <h3>Wohnungs-Pass <span class="planned">geplant</span></h3>
+              <p class="amt">19&nbsp;€ <small>einmalig</small></p>
+              <p class="per">Für einen Umzug oder Einzug. Gilt 90 Tage.</p>
+              <ul class="checks">
+                <li>1 Wohnung, alle Stile und Farbwelten</li>
+                <li>Alle drei Budgets mit Kosten je Position</li>
+                <li>Bilder, Möbelliste und Link zum Teilen</li>
+                <li class="spaeter">PDF-Mappe zum Mitnehmen</li>
+              </ul>
+            </article>
+            <article class="price">
+              <h3>Umzugs-Pass <span class="planned">geplant</span></h3>
+              <p class="amt">39&nbsp;€ <small>einmalig</small></p>
+              <p class="per">Für die Wohnungssuche. Gilt 12 Monate.</p>
+              <ul class="checks">
+                <li>Alles aus dem Wohnungs-Pass</li>
+                <li class="spaeter">Bis zu 3 Wohnungen vergleichen</li>
+              </ul>
+            </article>
+          </div>
+          <p class="fine"><span class="kreis"></span>Kreis: kommt bis zum Start. Preise inklusive Mehrwertsteuer. Pässe enden von selbst, es gibt keine automatische Verlängerung.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cta"><a class="btn" data-kontakt="Pilotprojekt" hidden>Pilotprojekt anfragen</a></div>
+  </div>
+</section>
+
+<section id="fragen">
+  <div class="wrap spalten">
+    <div class="head"><h2>Häufige Fragen</h2></div>
+    <div class="faq">
+      <details>
+        <summary>Richtet hier eine KI ein?</summary>
+        <p>Nein, heute setzt ein Regelwerk die Möbel. Es arbeitet mit Planungsmaßen für Wege, Abstände und Teppiche und liefert beim selben Grundriss immer dasselbe Ergebnis. Nur beim Einlesen des Grundrisses kannst du deine eigene KI nutzen, zum Beispiel Claude oder ChatGPT. Das ist noch in Erprobung.</p>
+      </details>
+      <details>
+        <summary>Kann ich die Möbel verschieben?</summary>
+        <p>Sofa und Schreibtisch stellst du an eine andere Wand. Die App prüft die übrigen Wände und zeigt nur Plätze, an denen Wege und Abstände stimmen. Frei von Hand verschieben lassen sich einzelne Möbel noch nicht. Verschiebst du eine Wand, bleibt im Wohnraum stehen, was noch passt, und nur der Rest ordnet sich neu.</p>
+      </details>
+      <details>
+        <summary>Was kann ich mitnehmen?</summary>
+        <p>Ein Bild der Ansicht, die du gerade siehst, am Rechner 2.560&nbsp;Pixel breit, am Handy kleiner. Für ein Inserat stellt dir die App ein Exposé-Paket zusammen: Bilder der Räume, Grundriss, Collagen und Video in einer Datei. Die Möbelliste als CSV-Datei für Excel und andere Tabellenprogramme, mit Raum, Anzahl, Maßen und Richtpreisen. Den Vergleich mehrerer Aufteilungen druckst du am Rechner oder sicherst ihn im Druckdialog als PDF. Dazu gibt es einen Link, der die Wohnung im Browser öffnet. Eine fertige PDF-Mappe ist geplant.</p>
+      </details>
+      <details>
+        <summary>Wie genau sind die Kosten, und kann ich die Möbel kaufen?</summary>
+        <p>Es sind Richtwerte zur Einordnung, keine Angebote. Jede Position ist einzeln aufgeführt, von der Küche bis zum Teppich. Die Möbel sind neutrale Modelle in üblichen Maßen, keine Markenprodukte.</p>
+      </details>
+      <details>
+        <summary>Können meine Kunden mitreden, ohne etwas zu installieren?</summary>
+        <p>Ja. Ein Link öffnet das Modell im Browser. Deine Kunden gehen hindurch, markieren eine Wand, einen Raum oder ein Möbelstück und schreiben einen Kommentar. Der Kommentar bleibt in ihrem Browser, bis sie ihn zurückschicken: Ein Knopf kopiert Kommentare und Auswahl als Link, den sie dir schicken. Eine gemeinsame Ablage ist geplant.</p>
+      </details>
+      <details>
+        <summary>Was passiert mit meinem Plan und meinen Daten?</summary>
+        <p>Plan, Bild und Kommentare bleiben in deinem Browser. Es gibt kein Konto und keinen Upload auf einen Server. Eine Ausnahme: Lässt du deine eigene KI den Grundriss erkennen, gibst du das Bild selbst an deren Anbieter. Sichere den Grundriss als Datei, bevor du Browserdaten löschst. Ein Link zum Teilen enthält den Plan, die Einrichtung und deine Kommentare, außer du schaltest sie vorher aus: Wer den Link hat, hat auch das. Diese Website setzt keine Cookies und lädt keine Inhalte von Dritten.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="ratgeber" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Einrichten mit Plan und Maß</h2>
+    </div>
+    <ul class="wege">
+      <li><a href="ratgeber/wohnzimmer-mit-schreibtisch.html"><h3>Wohnzimmer mit Schreibtisch</h3><p>Neben der Tür, am Fenster oder in der Regalwand: drei Pläne für denselben Raum.</p></a></li>
+      <li><a href="ratgeber/masse-einrichten.html"><h3>Maße fürs Einrichten</h3><p>Wie viel Platz Wege, Stühle, Sofa und Schreibtisch brauchen, als Tabelle und Zeichnung.</p></a></li>
+      <li><a href="ratgeber/2-zimmer-wohnung-50-qm-einrichten.html"><h3>2-Zimmer-Wohnung mit rund 50&nbsp;m²</h3><p>Raum für Raum erklärt, mit Möbelmaßen und Richtwerten für drei Budgets.</p></a></li>
+    </ul>
+    <p class="mt"><a class="link" href="ratgeber/">Alle Ratgeber ansehen</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <h2>Am besten selbst hindurchgehen</h2>
+      <p>Die Beispielwohnung öffnet sich direkt im Browser. Wechsle den Stil, ändere das Budget, verschieb eine Wand.</p>
+      <div class="cta">
+        <a class="btn primary" href="app/#rolle=privat&amp;stil=warm&amp;stufe=standard&amp;vorschlag=3&amp;ansicht=begehen&amp;plan=beispiel">Beispielwohnung öffnen</a>
+        <a class="btn" href="app/#nachzeichnen=privat">Grundriss nachzeichnen</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FUSS: auf jeder Seite gleich. -->
+<footer class="fuss">
+  <div class="wrap">
+    <div class="teile">
+      <div>
+        <a class="brand" href="./">AI Homeplaner</a>
+        <p>Vom Grundriss zur eingerichteten Wohnung, die man betreten kann. Ein Prototyp, frei zum Ausprobieren.</p>
+      </div>
+      <nav aria-label="Für wen">
+        <p>Für wen</p>
+        <a href="studios.html">Studios</a>
+        <a href="bautraeger.html">Bauträger</a>
+        <a href="makler.html">Makler</a>
+        <a href="privat.html">Privat</a>
+      </nav>
+      <nav aria-label="Ratgeber">
+        <p>Ratgeber</p>
+        <a href="ratgeber/wohnzimmer-mit-schreibtisch.html">Wohnzimmer mit Schreibtisch</a>
+        <a href="ratgeber/wohn-essbereich-einrichten.html">Wohn-Essbereich einrichten</a>
+        <a href="ratgeber/2-zimmer-wohnung-50-qm-einrichten.html">2-Zimmer-Wohnung mit 50 m²</a>
+        <a href="ratgeber/masse-einrichten.html">Maße fürs Einrichten</a>
+        <a href="ratgeber/neubauwohnung-planen.html">Neubauwohnung planen</a>
+      </nav>
+      <nav aria-label="Rechtliches">
+        <p>Rechtliches</p>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+    <p class="unten">Alle Bilder und Pläne auf dieser Seite stammen aus dem Prototyp.</p>
+  </div>
+</footer>
+</body>
+</html>

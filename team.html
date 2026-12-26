@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI Homeplaner</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f4ef; --ink: #1d1c1a; --muted: #6b675f; --line: #dedad1;
+    --card: #fffdf8; --accent: #2f5d50; --accent-ink: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161614; --ink: #ece9e2; --muted: #a29d93; --line: #2e2c28; --card: #1e1d1a; --accent: #8cc4b0; --accent-ink: #10201a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .lead { color: var(--muted); font-size: 1.15rem; max-width: 56ch; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 72px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--ink); background: var(--card); transition: transform .15s ease, border-color .15s ease; }
+  .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn small { font-weight: 400; opacity: .75; }
+  h2 { font-size: 1.5rem; margin: 0 0 24px; letter-spacing: -0.01em; }
+  section { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 40px; }
+  h3 { font-size: 1.1rem; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  ol { padding-left: 1.3em; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  code { font: 0.88em ui-monospace, "SF Mono", Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font: 0.88rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; margin: 8px 0 16px; }
+  pre code { border: 0; padding: 0; background: none; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  footer { margin-top: 72px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Homeplaner</h1>
+  <p class="lead">Grundriss nachzeichnen, einrichten lassen, in 3D begehen. Hier geht es zum Prototyp und zu unserer Arbeitsweise.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="./app/">Prototyp öffnen</a>
+    <a class="btn" href="https://github.com/Bombadaa/ai-homeplaner" target="_blank" rel="noopener">Repo auf GitHub</a>
+  </div>
+
+  <h2>So arbeiten wir zusammen</h2>
+
+  <section>
+    <h3>Ideen auf dem Whiteboard</h3>
+    <p>Skizzen, Abläufe und Bildschirme zeichnen wir auf board.treo.studio. Den Link zu unserem Raum geben wir nur intern weiter, er steht nicht auf dieser öffentlichen Seite. Was einer dort hinlegt, sieht der andere live oder beim nächsten Öffnen.</p>
+    <p>Darauf verlassen wir uns aber nicht. Was bleiben soll, exportierst du am Ende als <code>.excalidraw</code>-Datei und legst sie im Repo unter <code>docs/whiteboard/</code> ab.</p>
+  </section>
+
+  <section>
+    <h3>Aufgaben auf GitHub</h3>
+    <p>Alles, was jemand machen soll, steht als <a href="https://github.com/Bombadaa/ai-homeplaner/issues">Issue auf GitHub</a>. Für Links, Ideen und kurze Fragen bleibt WhatsApp. Wird daraus eine Aufgabe, legen wir ein Issue an.</p>
+    <p>Große Themen heißen Epics. Darunter hängen die Teilaufgaben, jede möglichst klein genug für einen Pull Request.</p>
+    <ol>
+      <li>Such dir eine Teilaufgabe aus und trag dich als Assignee ein. Ab dann gehört sie dir.</li>
+      <li>Zieh sie im <a href="https://github.com/users/Bombadaa/projects/1">Board</a> auf „In Arbeit“.</li>
+      <li>Push früh und öffne einen Draft-PR, damit der andere sieht, woran du sitzt.</li>
+      <li>Schreib <code>Closes #12</code> in den Pull Request, mit der Nummer deiner Aufgabe. Beim Merge schließt GitHub das Issue von selbst.</li>
+      <li>Entscheidungen kommen als Kommentar ins Issue, auch wenn wir sie auf WhatsApp getroffen haben.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h3>Jede Änderung auf einem eigenen Branch</h3>
+    <p><code>main</code> bleibt immer lauffähig. Niemand arbeitet direkt darauf.</p>
+    <ol>
+      <li>Vor dem Start den neuesten Stand holen.</li>
+      <li>Einen Branch für die Aufgabe anlegen, zum Beispiel <code>feature/grundriss-export</code>.</li>
+      <li>Klein committen und den Branch pushen.</li>
+      <li>Auf GitHub einen Pull Request aufmachen. Der andere schaut drüber.</li>
+      <li>Passt alles, wird gemergt und der Branch gelöscht.</li>
+    </ol>
+<pre><code>git switch main &amp;&amp; git pull
+git switch -c feature/grundriss-export
+git add . &amp;&amp; git commit -m "Grundriss als PDF exportieren"
+git push -u origin feature/grundriss-export
+gh pr create --fill</code></pre>
+    <p>Sitzen wir beide gleichzeitig an etwas, bekommt jeder seinen eigenen Branch. Konflikte lösen wir im Pull Request, nicht auf <code>main</code>.</p>
+  </section>
+
+  <section>
+    <h3>Mit Claude Code</h3>
+    <p>Im Repo liegt eine <code>CLAUDE.md</code>. Sie sagt Claude, dass es vor dem Weiterbauen nach dem Stand fragt und einen Branch vorschlägt, wenn du noch auf <code>main</code> bist. Pushen und Mergen macht Claude nur, wenn du es sagst.</p>
+  </section>
+
+  <footer>Prototyp-Stand: automatisch aus <code>main</code> gebaut.</footer>
+</main>
+</body>
+</html>

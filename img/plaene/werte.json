@@ -1,0 +1,579 @@
+{
+ "raeume": {
+  "Wohnen, Kochen, Essen": 31.65,
+  "Flur": 2.43,
+  "Schlafen": 11.15,
+  "Bad": 5.44,
+  "Abstellraum": 0.85,
+  "Terrasse": 11.88
+ },
+ "entwuerfe": {
+  "ausgewogen": {
+   "name": "Fernsehabend",
+   "kosten": {
+    "budget": {
+     "gebaut": true,
+     "summe": 11270,
+     "moebel": 2095,
+     "kuecheBad": 3575,
+     "lichtTextilDeko": 690,
+     "ausbau": 4910
+    },
+    "standard": {
+     "gebaut": true,
+     "summe": 36225,
+     "moebel": 10205,
+     "kuecheBad": 12510,
+     "lichtTextilDeko": 3525,
+     "ausbau": 9985
+    },
+    "luxus": {
+     "gebaut": true,
+     "summe": 99335,
+     "moebel": 35090,
+     "kuecheBad": 29840,
+     "lichtTextilDeko": 14250,
+     "ausbau": 20155
+    }
+   },
+   "masse": {
+    "schmalsterWeg": 0.95,
+    "hauptweg": 0.85,
+    "hauptwegBeiArbeit": 0.85,
+    "sofaBisLowboard": 2.099999999999999,
+    "fernseherVersatz": 0,
+    "freierKreisDurchmesser": 2.5,
+    "sitzplaetzeEsstisch": 4
+   },
+   "wohnraum": [
+    "Küchenzeile 360 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Lowboard 180 cm",
+    "Fernseher 65 Zoll",
+    "Sofa 180 cm mit Récamiere, Strukturstoff",
+    "Zwei runde Couchtische, dunkel geölte Eiche und Stein",
+    "Teppich 300 x 200 cm",
+    "Esstisch 160 x 90 cm, dunkel geölte Eiche",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Sessel, Bouclé",
+    "Wandleuchte, Opalglas",
+    "Wandleuchte, Opalglas",
+    "Garderobenschrank 120 cm",
+    "Zimmerpflanze, groß",
+    "Zimmerpflanze",
+    "Teppich 240 x 70 cm"
+   ]
+  },
+  "gesellig": {
+   "name": "Lange Tafel",
+   "kosten": {
+    "budget": {
+     "gebaut": true,
+     "summe": 11205,
+     "moebel": 1960,
+     "kuecheBad": 3575,
+     "lichtTextilDeko": 760,
+     "ausbau": 4910
+    },
+    "standard": {
+     "gebaut": true,
+     "summe": 35530,
+     "moebel": 9250,
+     "kuecheBad": 12510,
+     "lichtTextilDeko": 3785,
+     "ausbau": 9985
+    },
+    "luxus": {
+     "gebaut": true,
+     "summe": 95350,
+     "moebel": 30400,
+     "kuecheBad": 29840,
+     "lichtTextilDeko": 14955,
+     "ausbau": 20155
+    }
+   },
+   "masse": {
+    "schmalsterWeg": 0.9,
+    "hauptweg": 0.8,
+    "hauptwegBeiArbeit": 0.8,
+    "sofaBisLowboard": null,
+    "fernseherVersatz": 0,
+    "freierKreisDurchmesser": 2.7139995574951175,
+    "sitzplaetzeEsstisch": 6
+   },
+   "wohnraum": [
+    "Küchenzeile 360 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Sideboard 160 cm",
+    "Sofa 210 cm, Strukturstoff",
+    "Zwei runde Couchtische, dunkel geölte Eiche und Stein",
+    "Teppich 200 x 300 cm",
+    "Esstisch 180 x 90 cm, dunkel geölte Eiche",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Wandleuchte, Opalglas",
+    "Wandleuchte, Opalglas",
+    "Garderobenschrank 120 cm",
+    "Regal 80 cm",
+    "Zimmerpflanze, groß",
+    "Zimmerpflanze",
+    "Teppich 240 x 70 cm",
+    "Tischleuchte, Stoffschirm"
+   ]
+  },
+  "arbeiten": {
+   "name": "Arbeiten am Fenster",
+   "kosten": {
+    "budget": {
+     "gebaut": true,
+     "summe": 10985,
+     "moebel": 1795,
+     "kuecheBad": 3575,
+     "lichtTextilDeko": 705,
+     "ausbau": 4910
+    },
+    "standard": {
+     "gebaut": true,
+     "summe": 35280,
+     "moebel": 9075,
+     "kuecheBad": 12510,
+     "lichtTextilDeko": 3710,
+     "ausbau": 9985
+    },
+    "luxus": {
+     "gebaut": true,
+     "summe": 96025,
+     "moebel": 31650,
+     "kuecheBad": 29840,
+     "lichtTextilDeko": 14380,
+     "ausbau": 20155
+    }
+   },
+   "masse": {
+    "schmalsterWeg": 0.8,
+    "hauptweg": 0.8,
+    "hauptwegBeiArbeit": 0.8,
+    "sofaBisLowboard": null,
+    "fernseherVersatz": 0,
+    "freierKreisDurchmesser": 2.7,
+    "sitzplaetzeEsstisch": 4
+   },
+   "wohnraum": [
+    "Küchenzeile 360 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Schreibtisch 160 cm, dunkel geölte Eiche mit Schublade und Wandregal",
+    "Schreibtischstuhl, gepolstert",
+    "Sofa 180 cm, Strukturstoff",
+    "Zwei runde Couchtische, dunkel geölte Eiche und Stein",
+    "Stehleuchte, Opalglas",
+    "Teppich 200 x 210 cm",
+    "Esstisch 120 x 75 cm, dunkel geölte Eiche",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Lesesessel, Bouclé",
+    "Leseleuchte, Opalglas",
+    "Beistelltisch",
+    "Garderobenschrank 120 cm",
+    "Zimmerpflanze, groß",
+    "Zimmerpflanze, klein",
+    "Teppich 240 x 70 cm"
+   ]
+  },
+  "nische": {
+   "name": "Gemütlich mit Arbeitsnische",
+   "kosten": {
+    "budget": {
+     "gebaut": true,
+     "summe": 11445,
+     "moebel": 2240,
+     "kuecheBad": 3575,
+     "lichtTextilDeko": 720,
+     "ausbau": 4910
+    },
+    "standard": {
+     "gebaut": true,
+     "summe": 34490,
+     "moebel": 8885,
+     "kuecheBad": 11850,
+     "lichtTextilDeko": 3770,
+     "ausbau": 9985
+    },
+    "luxus": {
+     "gebaut": true,
+     "summe": 93765,
+     "moebel": 30530,
+     "kuecheBad": 28280,
+     "lichtTextilDeko": 14800,
+     "ausbau": 20155
+    }
+   },
+   "masse": {
+    "schmalsterWeg": 0.9,
+    "hauptweg": 0.85,
+    "hauptwegBeiArbeit": 0.7,
+    "sofaBisLowboard": 2.0999999999999996,
+    "fernseherVersatz": 0.6349999999999998,
+    "freierKreisDurchmesser": 2.820999336242676,
+    "sitzplaetzeEsstisch": 4
+   },
+   "wohnraum": [
+    "Küchenzeile 330 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Schreibtisch 120 cm, dunkel geölte Eiche mit Schublade und Wandregal",
+    "Schreibtischstuhl, gepolstert",
+    "Lowboard 140 cm",
+    "Fernseher 55 Zoll, schwenkbar",
+    "Sofa 210 cm, Strukturstoff",
+    "Zwei runde Couchtische, dunkel geölte Eiche und Stein",
+    "Teppich 200 x 300 cm",
+    "Esstisch 160 x 90 cm, dunkel geölte Eiche",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Wandleuchte, Opalglas",
+    "Wandleuchte, Opalglas",
+    "Zimmerpflanze, groß",
+    "Zimmerpflanze",
+    "Teppich 240 x 70 cm"
+   ]
+  },
+  "garten": {
+   "name": "Blick nach draußen",
+   "kosten": {
+    "budget": {
+     "gebaut": true,
+     "summe": 11010,
+     "moebel": 1845,
+     "kuecheBad": 3575,
+     "lichtTextilDeko": 680,
+     "ausbau": 4910
+    },
+    "standard": {
+     "gebaut": true,
+     "summe": 34040,
+     "moebel": 8555,
+     "kuecheBad": 11850,
+     "lichtTextilDeko": 3650,
+     "ausbau": 9985
+    },
+    "luxus": {
+     "gebaut": true,
+     "summe": 92075,
+     "moebel": 28720,
+     "kuecheBad": 28280,
+     "lichtTextilDeko": 14920,
+     "ausbau": 20155
+    }
+   },
+   "masse": {
+    "schmalsterWeg": 0.95,
+    "hauptweg": 0.9,
+    "hauptwegBeiArbeit": 0.7,
+    "sofaBisLowboard": null,
+    "fernseherVersatz": 0,
+    "freierKreisDurchmesser": 2.3827999114990237,
+    "sitzplaetzeEsstisch": 4
+   },
+   "wohnraum": [
+    "Küchenzeile 330 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Schreibtisch 120 cm, dunkel geölte Eiche mit Schublade und Wandregal",
+    "Schreibtischstuhl, gepolstert",
+    "Sofa 230 cm, Strukturstoff",
+    "Konsole 160 cm hinter dem Sofa, mit Leuchten",
+    "Zwei runde Couchtische, dunkel geölte Eiche und Stein",
+    "Stehleuchte, Opalglas",
+    "Teppich 250 x 200 cm",
+    "Esstisch 120 x 75 cm, dunkel geölte Eiche",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Zimmerpflanze, groß",
+    "Zimmerpflanze",
+    "Zimmerpflanze, klein",
+    "Teppich 240 x 70 cm"
+   ]
+  },
+  "runde": {
+   "name": "Große Runde",
+   "kosten": {
+    "budget": {
+     "gebaut": true,
+     "summe": 11380,
+     "moebel": 2140,
+     "kuecheBad": 3575,
+     "lichtTextilDeko": 755,
+     "ausbau": 4910
+    },
+    "standard": {
+     "gebaut": true,
+     "summe": 35590,
+     "moebel": 9335,
+     "kuecheBad": 12510,
+     "lichtTextilDeko": 3760,
+     "ausbau": 9985
+    },
+    "luxus": {
+     "gebaut": true,
+     "summe": 96140,
+     "moebel": 30840,
+     "kuecheBad": 29840,
+     "lichtTextilDeko": 15305,
+     "ausbau": 20155
+    }
+   },
+   "masse": {
+    "schmalsterWeg": 0.85,
+    "hauptweg": 0.85,
+    "hauptwegBeiArbeit": 0.85,
+    "sofaBisLowboard": null,
+    "fernseherVersatz": 0,
+    "freierKreisDurchmesser": 2.413999557495117,
+    "sitzplaetzeEsstisch": 6
+   },
+   "wohnraum": [
+    "Küchenzeile 360 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Sofa 180 cm, Strukturstoff",
+    "Sofa 180 cm, Strukturstoff",
+    "Zwei runde Couchtische, dunkel geölte Eiche und Stein",
+    "Stehleuchte, Opalglas",
+    "Teppich 210 x 250 cm",
+    "Esstisch 180 x 90 cm, dunkel geölte Eiche",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Garderobenschrank 120 cm",
+    "Zimmerpflanze, groß",
+    "Zimmerpflanze",
+    "Teppich 240 x 70 cm",
+    "Wandleuchte, Opalglas"
+   ]
+  },
+  "bibliothek": {
+   "name": "Bücherwand",
+   "kosten": {
+    "budget": {
+     "gebaut": true,
+     "summe": 11195,
+     "moebel": 2100,
+     "kuecheBad": 3575,
+     "lichtTextilDeko": 610,
+     "ausbau": 4910
+    },
+    "standard": {
+     "gebaut": true,
+     "summe": 35725,
+     "moebel": 9980,
+     "kuecheBad": 12510,
+     "lichtTextilDeko": 3250,
+     "ausbau": 9985
+    },
+    "luxus": {
+     "gebaut": true,
+     "summe": 97875,
+     "moebel": 34580,
+     "kuecheBad": 29840,
+     "lichtTextilDeko": 13300,
+     "ausbau": 20155
+    }
+   },
+   "masse": {
+    "schmalsterWeg": 1.05,
+    "hauptweg": 0.9,
+    "hauptwegBeiArbeit": 0.9,
+    "sofaBisLowboard": null,
+    "fernseherVersatz": 0,
+    "freierKreisDurchmesser": 2.8451994384765626,
+    "sitzplaetzeEsstisch": 4
+   },
+   "wohnraum": [
+    "Küchenzeile 360 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Schreibtisch 120 cm, dunkel geölte Eiche mit Schublade",
+    "Schreibtischstuhl, gepolstert",
+    "Regalaufsatz 120 cm über dem Schreibtisch",
+    "Regal 98 cm",
+    "Regal 98 cm",
+    "Sofa 180 cm, Strukturstoff",
+    "Zwei runde Couchtische, dunkel geölte Eiche und Stein",
+    "Teppich 200 x 200 cm",
+    "Esstisch 120 x 75 cm, dunkel geölte Eiche",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Lesesessel, Bouclé",
+    "Leseleuchte, Opalglas",
+    "Garderobenschrank 120 cm",
+    "Zimmerpflanze",
+    "Zimmerpflanze, klein",
+    "Teppich 240 x 70 cm"
+   ]
+  },
+  "tausch": {
+   "name": "Essen an der Terrasse",
+   "kosten": {
+    "budget": {
+     "gebaut": true,
+     "summe": 11180,
+     "moebel": 2010,
+     "kuecheBad": 3575,
+     "lichtTextilDeko": 685,
+     "ausbau": 4910
+    },
+    "standard": {
+     "gebaut": true,
+     "summe": 35715,
+     "moebel": 9800,
+     "kuecheBad": 12510,
+     "lichtTextilDeko": 3420,
+     "ausbau": 9985
+    },
+    "luxus": {
+     "gebaut": true,
+     "summe": 96835,
+     "moebel": 32700,
+     "kuecheBad": 29840,
+     "lichtTextilDeko": 14140,
+     "ausbau": 20155
+    }
+   },
+   "masse": {
+    "schmalsterWeg": 0.9,
+    "hauptweg": 0.85,
+    "hauptwegBeiArbeit": 0.85,
+    "sofaBisLowboard": null,
+    "fernseherVersatz": 0,
+    "freierKreisDurchmesser": 2.365599822998047,
+    "sitzplaetzeEsstisch": 4
+   },
+   "wohnraum": [
+    "Küchenzeile 360 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Sofa 180 cm, Strukturstoff",
+    "Sessel, Bouclé",
+    "Sessel, Bouclé",
+    "Konsole 125 cm hinter dem Sofa, mit Leuchten",
+    "Zwei runde Couchtische, dunkel geölte Eiche und Stein",
+    "Teppich 240 x 220 cm",
+    "Esstisch 140 x 80 cm, dunkel geölte Eiche",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stuhl, gepolstert",
+    "Stehleuchte, Opalglas",
+    "Beistelltisch",
+    "Garderobenschrank 120 cm",
+    "Regal 100 cm",
+    "Zimmerpflanze, groß",
+    "Zimmerpflanze",
+    "Zimmerpflanze, klein",
+    "Teppich 240 x 70 cm"
+   ]
+  }
+ },
+ "gruende": {
+  "aufteilung": "nische",
+  "sofa": "Mit dem Rücken zur ruhigen Wand und Blick ins Licht. Zum Couchtisch sind es 40 cm, zum Fernseher 2,3 m, gut für 55 Zoll.",
+  "table": "Platz für vier, 1,3 m von der Küche entfernt: kurze Wege beim Decken. Auf den Seiten mit Stühlen ist ab Tischkante mindestens 1 m frei, so lässt sich jeder Stuhl zurückschieben.",
+  "desk": "Gleich neben der Wohnungstür und 2 m vom Sofa entfernt: So kommen sich Arbeit und Feierabend nicht in die Quere. Für den Stuhl sind 1,3 m frei."
+ },
+ "wege": [
+  {
+   "von": "Wohnungstür",
+   "nach": "Sofa",
+   "breite": 1.15
+  },
+  {
+   "von": "Wohnen",
+   "nach": "Küche",
+   "breite": 1.55
+  },
+  {
+   "von": "Wohnen",
+   "nach": "Terrasse",
+   "breite": 0.9
+  },
+  {
+   "von": "Wohnen",
+   "nach": "Bad",
+   "breite": 1.35
+  },
+  {
+   "von": "Flur",
+   "nach": "Schlafen",
+   "breite": 0.9
+  }
+ ],
+ "liste": [
+  {
+   "name": "Schreibtisch 120 cm, dunkel geölte Eiche mit Schublade und Wandregal",
+   "anzahl": 1,
+   "masse": "120 x 65 x 75 cm",
+   "je": 360,
+   "summe": 360
+  },
+  {
+   "name": "Sofa 210 cm, Strukturstoff",
+   "anzahl": 1,
+   "masse": "210 x 92 x 82 cm",
+   "je": 1335,
+   "summe": 1335
+  },
+  {
+   "name": "Esstisch 160 x 90 cm, dunkel geölte Eiche",
+   "anzahl": 1,
+   "masse": "160 x 90 x 75 cm",
+   "je": 650,
+   "summe": 650
+  },
+  {
+   "name": "Stuhl, gepolstert",
+   "anzahl": 4,
+   "masse": "46 x 50 x 82 cm",
+   "je": 160,
+   "summe": 640
+  },
+  {
+   "name": "Pendelleuchte, Opalglas",
+   "anzahl": 1,
+   "masse": "116 x 17 x 107 cm",
+   "je": 220,
+   "summe": 220
+  }
+ ],
+ "wand": {
+  "aufteilung": "nische",
+  "vorher": {
+   "wohnen": 31.646299999999997,
+   "schlafen": 11.149199999999997,
+   "teile": [
+    "Küchenzeile 330 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Schreibtisch 120 cm, dunkel geölte Eiche mit Schublade und Wandregal",
+    "Sofa 210 cm, Strukturstoff",
+    "Esstisch 160 x 90 cm, dunkel geölte Eiche",
+    "Bett 160 x 200 cm, Polsterbett",
+    "Kleiderschrank 205 cm"
+   ]
+  },
+  "nachher": {
+   "wohnen": 28.966299999999997,
+   "schlafen": 12.859199999999998,
+   "teile": [
+    "Küchenzeile 330 cm, matte Fronten, Arbeitsplatte Quarz",
+    "Schreibtisch 140 cm, dunkel geölte Eiche mit Schublade und Wandregal",
+    "Sofa 190 cm, Strukturstoff",
+    "Esstisch 160 x 90 cm, dunkel geölte Eiche",
+    "Bett 160 x 200 cm, Polsterbett",
+    "Kleiderschrank 300 cm"
+   ]
+  }
+ }
+}
