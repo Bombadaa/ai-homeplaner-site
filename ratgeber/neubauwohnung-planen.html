@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walea ist umgezogen</title>
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="Walea">
+<meta property="og:title" content="Walea: Grundriss einzeichnen und Wohnung in 3D ansehen">
+<meta property="og:image" content="https://www.walea.app/planer/vorschau.jpg">
+<style>
+/* Farben wie in docs/design/tokens. Gleich gehalten mit app/umzug.html */
+:root { color-scheme: light; }
+body { margin: 0; min-height: 100svh; display: grid; place-content: center; padding: 24px; box-sizing: border-box; background: #ffffff; color: #161616; font: 400 1.0625rem/1.5 Arial, sans-serif; }
+main { max-width: 26rem; }
+h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.2; font-weight: 400; }
+p { margin: 0; color: #5e5e5e; }
+button { width: 100%; margin: 1.5rem 0 1rem; padding: .8rem 1rem; border: 0; border-radius: .875rem; background: #161616; color: #ffffff; font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+a { color: inherit; text-underline-offset: .2em; }
+button:focus-visible, a:focus-visible { outline: 3px solid rgb(22 22 22 / .3); outline-offset: 2px; border-radius: .875rem; }
+</style>
+</head>
+<body>
+<noscript><main><h1>Wir sind umgezogen</h1><p>Walea findest du jetzt unter <a href="https://www.walea.app/">www.walea.app</a>.</p></main></noscript>
+<main id="frage" hidden>
+  <h1>Wir sind umgezogen</h1>
+  <p id="text" role="status">Walea findest du jetzt unter www.walea.app. In diesem Browser liegen noch Wohnungen oder Kommentare von dir. Nimm sie mit, dann geht es dort genauso weiter.</p>
+  <button id="mit" type="button">Alles mitnehmen</button>
+  <p id="ohne"><a id="weiter" href="https://www.walea.app/">Ohne weitergehen</a>. Dann bleibt hier alles liegen, und du kannst es später holen.</p>
+</main>
+<script>
+// Leitet von der alten Adresse auf die neue, mit allem, was dahinter steht. Im Teil hinter # steckt bei geteilten Links die
+// ganze Wohnung, den schickt der Browser keinem Server. Darum geht das nur hier im Browser.
+// Liegt in diesem Browser noch etwas, reicht die Seite es vorher hinüber: umzug.html im Ordner der App unter der neuen Adresse nimmt es an.
+;(function () {
+  var NEU = "https://www.walea.app/", APP = "planer/", ALT = new URL("https://bombadaa.github.io/ai-homeplaner-site/").pathname, DONE = "homeplaner:umgezogen"
+  var path = location.pathname.indexOf(ALT) === 0 ? location.pathname.slice(ALT.length) : ""
+  // Die App lag früher unter app/
+  path = path.replace(/^app(\/|$)/, APP)
+  var rest = path + location.search + location.hash
+  var target = NEU + rest
+  var entries = []
+  try {
+    if (!localStorage.getItem(DONE)) for (var k = 0; k < localStorage.length; k++) if (/^homeplaner:/.test(localStorage.key(k))) entries.push([localStorage.key(k), localStorage.getItem(localStorage.key(k))])
+  } catch (e) {}
+
+  // Prüfsumme der Beispielwohnung, wie sie ausgeliefert wurde. src/umzug/fuse.test.ts sagt, wenn sie sich ändert.
+  var SAMPLE = "2734-aqlj7w"
+  function sum(text) {
+    for (var n = 5381, i = 0; i < text.length; i++) n = ((n * 33) ^ text.charCodeAt(i)) >>> 0
+    return text.length + "-" + n.toString(36)
+  }
+  // Nur Einstellungen, das unberührte Beispiel oder ein bloß angesehener Link: Dafür hält die Seite niemanden auf
+  function matters(entry) {
+    var name = entry[0]
+    if (/^homeplaner:(regal:(eigen|vorher|zeichnung)|aufnahme$|gehen$|umriss|grundriss$|hochladen:)/.test(name)) return true
+    if (!/^homeplaner:(v1$|beispiel$|regal:beispiel$|gast|antwort|nachzeichnen:v1$)/.test(name)) return false
+    try {
+      var v = JSON.parse(entry[1])
+      var s = v.state || v
+      if (name === "homeplaner:nachzeichnen:v1") return [s.trace, s.before].some(function (t) { return t && ((t.walls || []).length || t.image) })
+      if (s.who || s.choice || (s.choices || []).length || (s.comments || []).length) return true
+      return /^homeplaner:(v1|beispiel|regal:beispiel)$/.test(name) && !!s.plan && !(s.demo !== false && sum(JSON.stringify(s.plan)) === SAMPLE)
+    } catch (e) { return false }
+  }
+  if (!entries.some(matters)) return location.replace(target)
+
+  var $ = function (id) { return document.getElementById(id) }
+  var win = null, clock = 0
+  $("weiter").href = target
+  $("frage").hidden = false
+
+  function pictures() {
+    return new Promise(function (done) {
+      var out = []
+      try {
+        var r = indexedDB.open("homeplaner", 1)
+        // Es gab die Ablage hier nie: dann auch keine anlegen
+        r.onupgradeneeded = function () { r.transaction.abort() }
+        r.onerror = function (e) { e.preventDefault(); done(out) }
+        r.onsuccess = function () {
+          var c = r.result.transaction("grundriss").objectStore("grundriss").openCursor()
+          c.onerror = function () { done(null) }
+          c.onsuccess = function () {
+            if (c.result) { out.push([String(c.result.key), c.result.value]); return c.result.continue() }
+            r.result.close()
+            Promise.all(out.map(function (p) { return p[1].arrayBuffer().then(function (data) { return { id: p[0], type: p[1].type, data: data } }) })).then(done, function () { done(null) })
+          }
+        }
+      } catch (e) { done(out) }
+    })
+  }
+  function stop(text) {
+    clearTimeout(clock)
+    $("text").textContent = text
+    $("mit").textContent = "Noch einmal versuchen"
+    $("mit").disabled = false
+  }
+  addEventListener("message", function (e) {
+    if (!win || e.source !== win || e.origin !== new URL(NEU).origin || !e.data) return
+    if (e.data.homeplaner === "bereit") {
+      pictures().then(function (all) {
+        if (!all) { win.close(); return stop("Ein Bild von deinem Grundriss ließ sich nicht lesen. Es ist noch nichts umgezogen, hier liegt alles wie vorher.") }
+        win.postMessage({ homeplaner: "wohnungen", entries: entries, pictures: all, to: rest }, e.origin)
+      })
+    }
+    if (e.data.homeplaner === "angekommen") {
+      if (e.data.full) return stop("Unter www.walea.app ist in diesem Browser kein Platz dafür. Hier liegt alles wie vorher.")
+      clearTimeout(clock)
+      var kept = e.data.left || e.data.lost
+      // Hier wird nichts gelöscht. Gemerkt ist nur, dass die Frage nicht mehr kommen muss.
+      if (!kept) try { localStorage.setItem(DONE, new Date().toISOString()) } catch (x) {}
+      document.querySelector("#frage h1").textContent = "Alles ist umgezogen"
+      $("text").textContent = kept
+        ? "Fast alles ist jetzt unter www.walea.app, dort ist schon ein Fenster offen. Etwas davon gab es dort bereits in einer anderen Fassung oder ließ sich nicht sichern. Das liegt weiter hier."
+        : "Weiter geht es unter www.walea.app, dort ist schon ein Fenster offen. Dieses hier kannst du schließen."
+      $("mit").hidden = $("ohne").hidden = true
+    }
+  })
+  $("mit").onclick = function () {
+    win = window.open(NEU + APP + "umzug.html", "_blank")
+    if (!win) return stop("Dein Browser lässt kein neues Fenster zu. Erlaube es für diese Seite, oder öffne sie in Safari, Chrome oder Firefox statt in einer anderen App.")
+    $("mit").disabled = true
+    $("text").textContent = "Einen Moment, alles zieht um."
+    clock = setTimeout(function () { stop("Das hat nicht geklappt. Hier liegt alles wie vorher, versuch es noch einmal.") }, 30000)
+  }
+})()
+</script>
+</body>
+</html>
